@@ -99,3 +99,27 @@ window.addEventListener("resize", () => {
   canvas.height = window.innerHeight;
   initParticles();
 });
+
+const roles = ["a Cloud Architect", "a Developer", "a Learner"];
+let i = 0, j = 0, current = "", deleting = false;
+
+function type() {
+  current = roles[i];
+  if (!deleting && j <= current.length) {
+      document.getElementById("typing").innerText = current.slice(0, j++);
+  } else if (deleting && j >= 0) {
+      document.getElementById("typing").innerText = current.slice(0, j--);
+  }
+
+  if (j === current.length) deleting = true;
+  if (j === 0 && deleting) {
+      deleting = false;
+      i = (i + 1) % roles.length;
+  }
+  setTimeout(type, deleting ? 100 : 200);
+}
+type();
+
+
+
+
