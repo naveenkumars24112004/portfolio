@@ -1,96 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="exhibition" data-hw-theme="bone">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NK // SPEC-01 — Naveen Kumar S · Portfolio Exhibition</title>
+  <meta name="description" content="NK // SPEC-01 — Swiss industrial split-screen exhibition, horizontal 7-chapter deck, and interactive spatial architecture map showcasing Naveen Kumar S's Cloud, DevOps & Applied AI work.">
+  <meta property="og:title" content="NK // SPEC-01 — Naveen Kumar S">
+  <meta property="og:description" content="Cloud, DevOps & Applied AI Engineer — 3D renders, MP4 motion reels, Kubernetes HPA v2 engine, PAPERICON & VRAMCalc, PyForge, and 12 verified credentials.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230b0c0f'/%3E%3Crect x='6' y='6' width='12' height='12' fill='%23ff4d00'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23eae8e1'%3ENK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Background canvas -->
-  <canvas id="particles"></canvas>
+  <a href="#chapter-deck" class="skip-link">Skip to exhibition content</a>
 
-  <!-- Header / Navbar -->
-  <header>
-    <nav>
-      <h1 class="logo">NAVEEN KUMAR S</h1>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <!-- Top Machined Spec Rail (52px) -->
+  <header id="spec-rail" class="spec-rail">
+    <div class="rail-left">
+      <button type="button" class="rail-brand" id="brand-home" title="Jump to Chapter 01">
+        <span class="led-dot" aria-hidden="true"></span>
+        <strong><span class="lbl-full">NK // SPEC-01</span><span class="lbl-short">NK-01</span></strong>
+      </button>
+      <span class="rail-coords" id="cursor-coords" aria-hidden="true">X:0000 Y:0000</span>
+      <span class="rail-geo">11.01°N 76.95°E</span>
+    </div>
+
+    <div class="rail-center" role="group" aria-label="View mode">
+      <div class="hw-rocker">
+        <button type="button" class="rocker-btn active" data-set-mode="exhibition" aria-pressed="true"><span class="lbl-full">EXHIBITION</span><span class="lbl-short">DECK</span></button>
+        <button type="button" class="rocker-btn" data-set-mode="spatial" aria-pressed="false"><span class="lbl-full">SPATIAL MAP</span><span class="lbl-short">MAP</span></button>
+      </div>
+    </div>
+
+    <div class="rail-right">
+      <div class="hw-rocker theme-rocker" role="group" aria-label="Hardware theme">
+        <button type="button" class="rocker-btn active" data-set-theme="bone" aria-pressed="true">BONE</button>
+        <button type="button" class="rocker-btn" data-set-theme="stealth" aria-pressed="false">STEALTH</button>
+      </div>
+
+      <button type="button" class="hw-key mobile-theme-btn" id="mobile-theme-btn" aria-label="Toggle hardware theme" title="Toggle Bone / Stealth theme">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg>
+      </button>
+
+      <button type="button" class="hw-key" id="open-palette" aria-label="Command palette (Ctrl+K)" title="Search & Jump (Ctrl+K)">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="key-lbl">CMD+K</span>
+      </button>
+
+      <button type="button" class="hw-key hw-orange" id="open-resumes"><span class="lbl-full">RESUMES [PDF]</span><span class="lbl-short">PDF</span></button>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-content fade-in">
-      <img src="/logo.png" alt="Profile Picture" class="profile-pic">
-      <h2>Hello, I'm <span>NAVEEN KUMAR S</span></h2>
-      <p id="typing-text"></p>
-      <a href="#projects" class="btn">View My Work</a>
-    </div>
-  </section>
+  <!-- MODE A: Split-Screen Horizontal 7-Chapter Exhibition -->
+  <div id="exhibition-view" class="exhibition-view">
+    <div class="split-shell">
+      <!-- Left 50%: Locked Matte-Black Living Cinema Stage -->
+      <aside id="cinema-stage" class="cinema-stage" aria-label="Living media stage">
+        <span class="fid fid-tl" aria-hidden="true">+</span>
+        <span class="fid fid-tr" aria-hidden="true">+</span>
+        <span class="fid fid-bl" aria-hidden="true">+</span>
+        <span class="fid fid-br" aria-hidden="true">+</span>
 
-  <!-- About -->
-  <section id="about" class="about fade-in">
-    <h2>About Me</h2>
-    <p>"Tech enthusiast passionate about Cloud, AI, and future innovations"</p>
-  </section>
+        <div class="stage-bar">
+          <div class="stage-bar-l">
+            <span class="led-dot led-live" id="stage-led" aria-hidden="true"></span>
+            <span id="stage-tag">STAGE // CH-01</span>
+          </div>
+          <div class="stage-bar-r">
+            <span class="stage-spec" id="stage-spec">3D RENDER · 16:9</span>
+            <button type="button" class="stage-expand" id="stage-expand" hidden>EXPAND ⤢</button>
+          </div>
+        </div>
 
-  <!-- Skills -->
-  <section id="skills" class="skills fade-in">
-    <h2>Skills</h2>
-    <div class="skill-bar">
-      <p>HTML</p>
-      <div class="bar"><span style="width: 90%;"></span></div>
-    </div>
-    <div class="skill-bar">
-      <p>CSS</p>
-      <div class="bar"><span style="width: 80%;"></span></div>
-    </div>
-    <div class="skill-bar">
-      <p>JavaScript</p>
-      <div class="bar"><span style="width: 70%;"></span></div>
-    </div>
-  </section>
+        <div class="cinema-viewport" id="cinema-viewport"></div>
 
-  <!-- Projects -->
-  <section id="projects" class="projects fade-in">
-    <h2>Projects</h2>
-    <div class="project-grid">
-      <div class="project-card" >
-        <img src="/5.png" alt="Project 1">
-        <h3>Project One</h3>
-        <p>It is a project on creating e-commerce website using HTML, CSS, JS.</p>
-        <a href="#" target="_blank">View Project</a>
+        <div class="stage-foot">
+          <p id="cinema-caption">Naveen Kumar S — Cloud, DevOps &amp; Applied AI Systems Exhibition.</p>
+          <span class="stage-counter" id="stage-counter">01 / 07</span>
+        </div>
+      </aside>
+
+      <!-- Right 50%: Horizontal Filmstrip Editorial Deck -->
+      <main id="chapter-deck" class="chapter-deck" aria-label="Portfolio chapters">
+        <div class="chapter-track" id="chapter-track"></div>
+      </main>
+    </div>
+
+    <!-- Bottom Machined Filmstrip Scrubber (56px) -->
+    <nav id="filmstrip-bar" class="filmstrip-bar" aria-label="Chapter navigation">
+      <button type="button" class="scrub-arrow" id="ch-prev" aria-label="Previous chapter">←</button>
+      <div class="scrub-tabs" id="scrub-tabs"></div>
+      <div class="scrub-progress" aria-hidden="true"><div class="scrub-fill" id="scrub-fill"></div></div>
+      <button type="button" class="scrub-arrow" id="ch-next" aria-label="Next chapter">→</button>
+    </nav>
+  </div>
+
+  <!-- MODE B: Infinite Spatial Architecture Map -->
+  <section id="spatial-view" class="spatial-view" aria-label="Spatial architecture map" hidden>
+    <div id="spatial-viewport" class="spatial-viewport">
+      <div id="spatial-world" class="spatial-world">
+        <svg id="spatial-cables" class="spatial-cables" viewBox="0 0 2400 1400" fill="none" aria-hidden="true"></svg>
+        <div id="spatial-nodes" class="spatial-nodes"></div>
       </div>
-      <div class="project-card">
-        <img src="/ProjectOutput-2.png" alt="Project 2">
-        <h3>Project Two</h3>
-        <p>It is a project on creating website which like magazine using HTML, CSS, JS.</p>
-        <a href="#" target="_blank">View Project</a>
+    </div>
+
+    <div class="spatial-toolbar">
+      <span class="sp-hint">Drag to pan · Scroll to zoom</span>
+      <div class="sp-controls">
+        <button type="button" class="hw-key" id="sp-zoom-out" aria-label="Zoom out">−</button>
+        <span class="sp-zoom-val" id="sp-zoom-val">65%</span>
+        <button type="button" class="hw-key" id="sp-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="hw-key hw-orange" id="sp-fit">FIT ALL</button>
+      </div>
+    </div>
+
+    <!-- Corner Minimap Radar -->
+    <div class="spatial-minimap" id="spatial-minimap" aria-label="Minimap radar">
+      <div class="mm-head">
+        <span class="led-dot led-live" aria-hidden="true"></span>
+        <span>RADAR // AUTOPILOT</span>
+      </div>
+      <div class="mm-surface" id="mm-surface">
+        <div class="mm-viewport" id="mm-viewport"></div>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="contact fade-in">
-    <h2>Contact Me</h2>
-    <form action="mailto:your@email.com" method="post" enctype="text/plain">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <textarea name="message" placeholder="Your Message"></textarea>
-      <button type="submit">Send</button>
-    </form>
-  </section>
+  <!-- Slide-Over Spec Drawer -->
+  <div class="drawer-backdrop" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-meta" id="drawer-meta"></span>
+          <h3 class="drawer-title" id="drawer-title"></h3>
+        </div>
+        <button type="button" class="hw-key" id="close-drawer" aria-label="Close panel">ESC ✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
 
-  <!-- Footer -->
-  <footer>
-    <p>© 2025 NAVEEN KUMAR S | All Rights Reserved</p>
-  </footer>
+  <!-- Cinema Lightbox (Image + MP4 Video) -->
+  <div class="cinema-lightbox" id="cinema-lightbox" role="dialog" aria-modal="true" aria-label="Full-screen media preview" hidden>
+    <button type="button" class="hw-key lb-close" id="close-lightbox" aria-label="Close preview">CLOSE [ESC]</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="" hidden>
+      <video id="lb-video" src="" controls playsinline hidden></video>
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+  </div>
 
-  <script src="script.js"></script>
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="palette-backdrop" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="palette-box">
+      <div class="palette-input-row">
+        <span class="pal-prefix">&gt;_</span>
+        <input id="palette-input" type="text" placeholder="Jump to chapter, project, spatial map, theme, or PDF..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="palette-list" id="palette-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Resumes PDF Modal -->
+  <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-title" hidden>
+    <div class="modal-card">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-meta">VERIFIED DOCUMENTS // PDF</span>
+          <h3 class="drawer-title" id="resume-title">Download Resumes</h3>
+        </div>
+        <button type="button" class="hw-key" id="close-resumes" aria-label="Close resumes dialog">ESC ✕</button>
+      </div>
+      <div class="resume-modal-list" id="resume-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
